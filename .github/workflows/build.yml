@@ -20,11 +20,8 @@ jobs:
           cache: true
       - name: Derle
         working-directory: editaz
-        run: |
-          flutter create . --org com.editaz --project-name editaz
-          flutter pub get
-          flutter build apk --release
+        run: bash tool/ci_build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: EditAz-apk
+          name: EsCut-apk
           path: editaz/build/app/outputs/flutter-apk/app-release.apk
