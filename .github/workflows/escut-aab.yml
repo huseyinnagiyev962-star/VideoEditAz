@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Projeyi ac
+        run: unzip -q editaz.zip
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
