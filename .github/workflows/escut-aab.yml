@@ -15,6 +15,22 @@ jobs:
       - name: Projeyi ac
         run: unzip -q editaz.zip
 
+      - name: Imza betigini duzelt
+        working-directory: editaz
+        run: |
+          python3 - <<'PY'
+          p = 'tool/patch_signing.py'
+          s = open(p).read()
+          a = "'val keystoreProperties = java.util.Properties()\\n'"
+          b = "load(java.io.FileInputStream("
+          c = "open(path, 'w').write(s)"
+          assert a in s and b in s and c in s
+          s = s.replace(a, "'val keystoreProperties = Properties()\\n'")
+          s = s.replace(b, "load(FileInputStream(")
+          s = s.replace(c, "if kts:\n    s = 'import java.util.Properties\\nimport java.io.FileInputStream\\n' + s\n" + c)
+          open(p, 'w').write(s)
+          PY
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
